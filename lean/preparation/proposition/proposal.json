@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer threshold $B\\ge 60$",
+      "id": "threshold",
+      "lean_fragment": "  ∃ B : ℕ, 60 ≤ B ∧ ∀ m : ℕ, B < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $m>B$ there are primes $p,q,r$ satisfying",
+      "id": "all-integers",
+      "lean_fragment": "  ∃ B : ℕ, 60 ≤ B ∧ ∀ m : ℕ, B < m →\n    ∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $B,m,p,q,r\\in\\mathbb{N}$ and write $\\log$ for the natural logarithm. The prime variables may repeat, including $q=r$ for a semiprime that is a prime square. Both even and odd integers above the same threshold are included.",
+      "id": "prime-witnesses",
+      "lean_fragment": "    ∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+      "id": "sum",
+      "lean_fragment": "    ∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n        m = p + q * r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+      "id": "logarithm",
+      "lean_fragment": "          (p : ℝ) ≤ Real.log ((min q r : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a85189acc2701573a47d8beee44134e645db0a5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies one common threshold. Each integer above that threshold must equal a prime plus a product of two primes, with the stated logarithmic bound. The fixed Trureturing result rules out the representation for every natural number congruent to five modulo six, so no threshold works.",
+      "credit": "Jonathan Vos Post proposed the logarithmic conjecture in his signed comment on OEIS A100952. Reinhard Zumkeller authored the entry and is credited with its separate completeness conjecture. Jingrun Chen's theorem is background. Trureturing's Blueprint records the later refutation in Theorem 1.3.",
+      "motivation": "The conjecture asks whether a prime small enough to be bounded by the natural logarithm of the smaller semiprime factor can be used in an additive partition of every sufficiently large integer.",
+      "statement": "Does there exist an integer threshold $B\\ge 60$ such that for every integer $m>B$ there are primes $p,q,r$ satisfying\n\n$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+      "title": "Vos Post’s log-bounded prime-plus-semiprime conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定同一个门槛。每个严格大于门槛的整数，都须由三个素数满足加法分拆和对数上界。Trureturing 的固定声明排除了除以六余五的所有自然数，因此任何门槛都会遇到反例。",
+      "credit": "Jonathan Vos Post 在 OEIS A100952 的署名评论中提出对数上界猜想。Reinhard Zumkeller 撰写数列条目并提出其中的独立完备性猜想。陈景润的定理是该评论的背景。Trureturing 的 Blueprint 在定理 1.3 登记了后续否证。",
+      "motivation": "猜想问每个充分大的整数能否拆成一个素数与一个半素数之和，并要求素数加数不超过半素数的较小素因子的自然对数。",
+      "statement": "是否存在整数门槛 $B\\ge 60$，使每个大于 $B$ 的整数 $m$ 都有素数 $p,q,r$ 满足下列条件？\n\n$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+      "title": "Vos Post 的对数上界素数与半素数分拆猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-220956-9303-VosPostLogBoundedSemiprimePartitionConjecture",
+  "review_scope": {
+    "boundary_cases": "The threshold can equal sixty. The represented integer must be strictly above it. The witnesses may repeat, and the logarithmic comparison includes equality.",
+    "correspondence": {
+      "conclusion": "For each eligible integer, some three natural primes give the prescribed sum, with the prime summand at most the logarithm of the smaller factor.",
+      "correspondence": "The Lean proposition orders the quantifiers as one threshold, every eligible integer and then three witnesses. The five anchored obligations account for the complete signed conjecture.",
+      "definitions": "A semiprime is the product of two natural primes counted with multiplicity. The natural logarithm is applied to the smaller factor after conversion to a real number.",
+      "hypotheses": "One natural threshold is at least sixty. Each natural number strictly above it, of either parity, must admit the representation.",
+      "reviewer": "site-review-VtXIG88hkM8ZGwODYs9-UgnxYEmz5t0-gtaO7qb3mtQ",
+      "scope": "The target states Vos Post's positive conjecture under the documented natural-logarithm reading. The same entry separately records Zumkeller's completeness conjecture and Seidov's subtraction conjecture.",
+      "source_statement": "Jonathan Vos Post's signed comment on OEIS A100952 asks for every integer above sixty, or above some larger threshold, to be a prime plus a semiprime with the stated logarithmic bound."
+    },
+    "dependencies": "The target uses Mathlib's natural arithmetic, primality, minimum and real natural logarithm. Chen's theorem and the later Trureturing refutation are attributed references.",
+    "domains": "The threshold, represented integer and three witnesses are natural numbers. The logarithmic comparison is in the reals. The threshold already ensures that every eligible source integer is positive.",
+    "nonvacuity": "Every permitted threshold has a nonempty infinite tail containing both parities. The same witness triple must satisfy the sum and bound for each individual integer.",
+    "preparer": "site-publication-9a85189acc2701573a47d8beee44134e645db0a5",
+    "reviewer": "site-review-VtXIG88hkM8ZGwODYs9-UgnxYEmz5t0-gtaO7qb3mtQ",
+    "source_sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6",
+    "target_digest": "b488b76dff02181fa7a92471cf9e15d3c78b02147ee32f45ef45b2aadc0eb732"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Vos Post"
+    ],
+    "locator": "A100952, COMMENTS, the “A weaker conjecture” comment signed by Jonathan Vos Post on November 25, 2004",
+    "path": "README.md",
+    "prior_credit": "Jonathan Vos Post proposed the logarithmic condition. Reinhard Zumkeller authored the A100952 entry and posed its completeness conjecture. Chen Jingrun’s theorem is cited as background in the comment. The fixed Trureturing Blueprint, Theorem 1.3, records a refutation of Vos Post’s conjecture.",
+    "revision": "9a85189acc2701573a47d8beee44134e645db0a5",
+    "sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6"
+  },
+  "source_digest": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6",
+  "sources": {
+    "README.md": {
+      "sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∃ B : ℕ, 60 ≤ B ∧ ∀ m : ℕ, B < m →\n    ∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n        m = p + q * r ∧\n          (p : ℝ) ≤ Real.log ((min q r : ℕ) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "b488b76dff02181fa7a92471cf9e15d3c78b02147ee32f45ef45b2aadc0eb732"
+  },
+  "target_id": "proposition"
+}

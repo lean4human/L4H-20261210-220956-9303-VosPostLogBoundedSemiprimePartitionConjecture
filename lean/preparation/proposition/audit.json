@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sixty itself is an allowed threshold. With that choice the first integer tested is sixty-one.",
+      "clause": "threshold",
+      "conclusion": "The goal asks whether some allowed threshold works. The same selected threshold must serve the complete representation claim.",
+      "definitions": "The threshold has natural number type. The source's integer threshold is the same domain once its lower bound is imposed.",
+      "dependencies": "The threshold and its lower bound use only the natural number domain and order. They require no auxiliary result.",
+      "hypotheses": "The comment gives sixty as the starting point and expressly permits any larger threshold. Lean conjoins the inclusive lower bound with the universal obligation.",
+      "nonvacuity": "There are infinitely many integers above each candidate threshold, so choosing a larger one cannot make the universal obligation vacuous.",
+      "quantifiers": "The opening existence question chooses one natural threshold before any represented integer is quantified.",
+      "scope_and_credit": "The threshold is part of Jonathan Vos Post's signed OEIS comment of November 25, 2004.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer equal to the threshold is outside the implication. The next integer and every larger odd or even integer are within its scope.",
+      "clause": "all-integers",
+      "conclusion": "The conclusion requires a representation for each eligible integer. Each integer may use its own witnesses.",
+      "definitions": "Every integer strictly above an allowed threshold is positive. Representing it as a natural number preserves the source's entire domain.",
+      "dependencies": "This part uses natural number order. Chen Jingrun's result about even integers appears in the OEIS comment as background.",
+      "hypotheses": "The only condition on the integer is that it strictly exceed the threshold. The manuscript explicitly includes both parities.",
+      "nonvacuity": "Each eligible tail contains infinitely many odd integers and infinitely many even integers.",
+      "quantifiers": "For the selected threshold, the Lean universal binder ranges over all natural numbers and applies the strict lower-bound premise before the witnesses are chosen.",
+      "scope_and_credit": "Both parities belong to Vos Post's eventual conjecture. Zumkeller's separate completeness conjecture concerns the exact exceptions for distinct primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime square is allowed as a semiprime. Repeating the prime summand as one of the factors is also allowed.",
+      "clause": "prime-witnesses",
+      "conclusion": "The witnesses supply a prime summand and two prime factors for the second summand of the required partition.",
+      "definitions": "The three natural numbers each satisfy natural primality. The two factors of the semiprime are counted with multiplicity.",
+      "dependencies": "Natural primality supplies the meaning of each prime witness, including both factors. There is no separate assumption characterizing a semiprime.",
+      "hypotheses": "All three primality conditions are required together. The conjecture has no additional distinctness or coprimality premise.",
+      "nonvacuity": "Two is an eligible prime under the primality predicates. The sum and logarithm still constrain which triples can witness a representation.",
+      "quantifiers": "For each eligible integer, Lean existentially quantifies three natural witnesses inside the universal statement.",
+      "scope_and_credit": "The signed weaker conjecture calls for a prime and a semiprime. The entry's title imposes distinctness on the separate completeness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product can be a square, and addition is required for every representation. Seidov's conjecture concerns a difference.",
+      "clause": "sum",
+      "conclusion": "Lean asserts that the represented integer equals the prime plus the product of the two prime factors.",
+      "definitions": "The ordinary product of the second and third natural witnesses is the semiprime. The first witness is added to that product.",
+      "dependencies": "The equality uses natural addition and multiplication. The real-number coercions occur in the separate inequality.",
+      "hypotheses": "The equality uses the three prime witnesses for the eligible integer. It is required together with the logarithmic bound.",
+      "nonvacuity": "The displayed equality constrains the actual represented integer. A triple with a different sum cannot witness that instance.",
+      "quantifiers": "The equality occurs inside the existential quantifier for the same three witnesses that satisfy primality and the logarithmic bound.",
+      "scope_and_credit": "The additive split is stated in the signed Vos Post comment. Zak Seidov's separate comment proposes a difference with distinct primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality. Equal prime factors give that common factor as the logarithm's argument.",
+      "clause": "logarithm",
+      "conclusion": "The prime summand is at most the natural logarithm of the smaller factor, as specified by the frozen interpretation of the source.",
+      "definitions": "Lean takes the smaller prime factor in the natural order, casts it and the prime summand to real numbers, and applies the natural logarithm.",
+      "dependencies": "Mathlib supplies the real natural logarithm and order. Natural primality and the two coercions specify its application here.",
+      "hypotheses": "Both factors are prime and therefore at least two, so the logarithm has a positive argument for every possible witness.",
+      "nonvacuity": "Primality ensures the logarithm's argument is positive. The inequality still imposes a genuine restriction on possible representations.",
+      "quantifiers": "The inequality is a conjunct on the same existential triple that gives the required sum for each integer above the threshold.",
+      "scope_and_credit": "Vos Post's current OEIS comment writes log without a base. The frozen manuscript and fixed Trureturing formalization use the natural logarithm.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6462d0d0bd6e1e97ef6aa828da0b704b0b61a5e88bdec47fd9884be6082b345",
+  "repository": "lean4human/L4H-20261210-220956-9303-VosPostLogBoundedSemiprimePartitionConjecture",
+  "reviewer_operation": "site-review-VtXIG88hkM8ZGwODYs9-UgnxYEmz5t0-gtaO7qb3mtQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed Vos Post comment supplies one eventual threshold and a representation by a prime and a semiprime under a logarithmic bound. The frozen manuscript and Lean target agree on the inclusive threshold floor, strict inequality for the represented integer, both parities, three prime witnesses with repetition allowed, the additive equation and the inclusive natural-logarithm bound. The current OEIS snapshot writes log without a base. The adoption of natural logarithm follows the fixed dossier and Blueprint, and each audited clause anchors that reading in the frozen manuscript and target. Separate questions in the same entry have their own original statements.",
+  "source_digest": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6",
+  "target_id": "proposition"
+}
