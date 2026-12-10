@@ -24,6 +24,30 @@
           "value": "考察每个充分大的整数能否分拆为一个素数与一个半素数之和，其中素数加数相对于半素数的两个素因子受到对数上界约束。由于猜想要求同一个门槛，无穷多个反例便足以否证。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold can equal sixty. The represented integer must be strictly above it. The witnesses may repeat, and the logarithmic comparison includes equality.",
+        "correspondence": {
+          "conclusion": "For each eligible integer, some three natural primes give the prescribed sum, with the prime summand at most the logarithm of the smaller factor.",
+          "correspondence": "The Lean proposition orders the quantifiers as one threshold, every eligible integer and then three witnesses. The five anchored obligations account for the complete signed conjecture.",
+          "definitions": "A semiprime is the product of two natural primes counted with multiplicity. The natural logarithm is applied to the smaller factor after conversion to a real number.",
+          "hypotheses": "One natural threshold is at least sixty. Each natural number strictly above it, of either parity, must admit the representation.",
+          "reviewer": "site-review-VtXIG88hkM8ZGwODYs9-UgnxYEmz5t0-gtaO7qb3mtQ",
+          "scope": "The target states Vos Post's positive conjecture under the documented natural-logarithm reading. The same entry separately records Zumkeller's completeness conjecture and Seidov's subtraction conjecture.",
+          "source_statement": "Jonathan Vos Post's signed comment on OEIS A100952 asks for every integer above sixty, or above some larger threshold, to be a prime plus a semiprime with the stated logarithmic bound."
+        },
+        "dependencies": "The target uses Mathlib's natural arithmetic, primality, minimum and real natural logarithm. Chen's theorem and the later Trureturing refutation are attributed references.",
+        "domains": "The threshold, represented integer and three witnesses are natural numbers. The logarithmic comparison is in the reals. The threshold already ensures that every eligible source integer is positive.",
+        "evidence": {
+          "audit_sha256": "760aa5bbab5e7639f38ec7dc1a52c57fb1e0881986e45fac19470130049faf94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6462d0d0bd6e1e97ef6aa828da0b704b0b61a5e88bdec47fd9884be6082b345"
+        },
+        "nonvacuity": "Every permitted threshold has a nonempty infinite tail containing both parities. The same witness triple must satisfy the sum and bound for each individual integer.",
+        "preparer": "site-publication-9a85189acc2701573a47d8beee44134e645db0a5",
+        "reviewer": "site-review-VtXIG88hkM8ZGwODYs9-UgnxYEmz5t0-gtaO7qb3mtQ",
+        "source_sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6",
+        "target_digest": "b488b76dff02181fa7a92471cf9e15d3c78b02147ee32f45ef45b2aadc0eb732"
+      },
       "source": {
         "authors": [
           "Jonathan Vos Post"
@@ -34,7 +58,7 @@
         "revision": "9a85189acc2701573a47d8beee44134e645db0a5",
         "sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b488b76dff02181fa7a92471cf9e15d3c78b02147ee32f45ef45b2aadc0eb732"
     }
   }
