@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-220956-9303-VosPostLogBoundedSemiprimePartitionConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer threshold $B\\ge 60$ such that for every integer $m>B$ there are primes $p,q,r$ satisfying\n\n$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+          "title": "Vos Post’s log-bounded prime-plus-semiprime conjecture",
+          "value": "Tests whether every sufficiently large integer admits an additive decomposition whose prime summand is small relative to the two prime factors of the other summand. The common threshold and the logarithmic bound make infinite families of counterexamples decisive."
+        },
+        "zh": {
+          "statement": "是否存在整数门槛 $B\\ge 60$，使每个大于 $B$ 的整数 $m$ 都有素数 $p,q,r$ 满足下列条件？\n\n$$m=p+qr,\\qquad p\\le\\log\\bigl(\\min\\{q,r\\}\\bigr).$$",
+          "title": "Vos Post 的对数上界素数与半素数分拆猜想",
+          "value": "考察每个充分大的整数能否分拆为一个素数与一个半素数之和，其中素数加数相对于半素数的两个素因子受到对数上界约束。由于猜想要求同一个门槛，无穷多个反例便足以否证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Vos Post"
+        ],
+        "locator": "A100952, COMMENTS, the “A weaker conjecture” comment signed by Jonathan Vos Post on November 25, 2004",
+        "path": "README.md",
+        "prior_credit": "Jonathan Vos Post proposed the logarithmic condition. Reinhard Zumkeller authored the A100952 entry and posed its completeness conjecture. Chen Jingrun’s theorem is cited as background in the comment. The fixed Trureturing Blueprint, Theorem 1.3, records a refutation of Vos Post’s conjecture.",
+        "revision": "9a85189acc2701573a47d8beee44134e645db0a5",
+        "sha256": "aed3bec10996c38e8f0d80923d7a5952e2aaf116e69c8219cdf5caa8c0864ce6"
+      },
+      "state": "preparing",
+      "target_digest": "b488b76dff02181fa7a92471cf9e15d3c78b02147ee32f45ef45b2aadc0eb732"
+    }
+  }
 }
